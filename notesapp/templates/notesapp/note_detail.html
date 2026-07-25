@@ -1,0 +1,132 @@
+{% extends "notesapp/base.html" %}
+
+{% block title %}
+{{ note.note_name }} — NoteFlow
+{% endblock %}
+
+{% block content %}
+
+<div class="note-detail-container">
+
+    <!-- Top Action Toolbar -->
+    <div class="note-detail-toolbar">
+        <a href="{% url 'all_notes' %}" class="btn btn-outline btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Back to Notes
+        </a>
+
+        <div class="toolbar-right-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="copy-note-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="copy-icon">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copy-btn-text">Copy Content</span>
+            </button>
+
+            <a href="{% url 'note-delete' note.pk %}" 
+               class="btn-sm btn-danger"
+               onclick="return confirm('Are you sure you want to delete this note?');">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                Delete Note
+            </a>
+        </div>
+    </div>
+
+    <!-- Note Card View -->
+    <div class="note-detail-card">
+        
+        <div class="note-detail-header">
+            <div class="note-badge">Note View</div>
+            <h1 class="note-detail-title">{{ note.note_name }}</h1>
+
+            <div class="note-detail-meta">
+                <span class="meta-box">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    Created {{ note.date_at_created }}
+                </span>
+
+                <span class="meta-bullet">•</span>
+
+                <span class="meta-box">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    {{ note.time_at_created|time:"H:i" }}
+                </span>
+
+                <span class="meta-bullet">•</span>
+
+                <span class="meta-box" id="word-count-meta">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    <span id="word-count-val">Calculating...</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="note-detail-divider"></div>
+
+        <div class="note-detail-body">
+            <div class="note-detail-content" id="note-content-text">{{ note.note_content }}</div>
+        </div>
+
+        <div class="note-detail-footer">
+            <a href="{% url 'all_notes' %}" class="btn btn-outline btn-sm">
+                ← Return to All Notes
+            </a>
+            <span class="footer-timestamp">Created on {{ note.date_at_created }} at {{ note.time_at_created|time:"H:i" }}</span>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const contentEl = document.getElementById('note-content-text');
+        const wordCountVal = document.getElementById('word-count-val');
+        const copyBtn = document.getElementById('copy-note-btn');
+        const copyText = document.getElementById('copy-btn-text');
+
+        if (contentEl && wordCountVal) {
+            const text = contentEl.textContent.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            const readTime = Math.max(1, Math.ceil(words / 200));
+            wordCountVal.textContent = `${words} word${words === 1 ? '' : 's'} (${readTime} min read)`;
+        }
+
+        if (copyBtn && contentEl) {
+            copyBtn.addEventListener('click', () => {
+                const textToCopy = contentEl.textContent;
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    copyText.textContent = "Copied!";
+                    copyBtn.classList.add('copied');
+                    setTimeout(() => {
+                        copyText.textContent = "Copy Content";
+                        copyBtn.classList.remove('copied');
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy text: ', err);
+                });
+            });
+        }
+    });
+</script>
+
+{% endblock %}
+

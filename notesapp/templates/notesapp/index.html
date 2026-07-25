@@ -1,0 +1,110 @@
+{% extends 'notesapp/base.html' %}
+
+{% block title %}
+Home — NoteFlow
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">Personal Note Workspace</span>
+
+        <h1>
+            Capture your thoughts,
+            <br>
+            clearly and quietly.
+        </h1>
+
+        <p>
+            Welcome, <strong>{{ name }}</strong>. NoteFlow provides a clean, quiet space to draft ideas, organize project notes, and keep track of daily insights without distraction.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{% url 'note-creation' %}" class="btn">
+                Create New Note
+            </a>
+
+            <a href="{% url 'all_notes' %}" class="btn btn-outline">
+                View All Notes
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="paper-note-preview">
+        <div class="paper-note-header">
+            <span class="paper-note-title">Architecture Notes</span>
+            <span class="paper-note-date">Today</span>
+        </div>
+        <p class="paper-note-body">
+            Keep template structure clean, use soft typography, and build a paper aesthetic tailored for quick, thoughtful writing.
+        </p>
+    </div>
+
+</section>
+
+
+<div class="section-header">
+    <h2>Designed for Focus</h2>
+</div>
+
+<section class="features">
+
+    <div class="feature-card">
+
+        <div class="feature-icon-wrapper">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+        </div>
+
+        <h2>Distraction Free</h2>
+
+        <p>
+            A clutter-free writing interface tailored to help you draft notes smoothly and naturally.
+        </p>
+
+    </div>
+
+    <div class="feature-card">
+
+        <div class="feature-icon-wrapper">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </div>
+
+        <h2>Fast Retrieval</h2>
+
+        <p>
+            Find any note instantly using built-in live searching across titles and note contents.
+        </p>
+
+    </div>
+
+    <div class="feature-card">
+
+        <div class="feature-icon-wrapper">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </div>
+
+        <h2>Clean Storage</h2>
+
+        <p>
+            Keep your ideas structured, timestamped, and organized in one calm personal archive.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
